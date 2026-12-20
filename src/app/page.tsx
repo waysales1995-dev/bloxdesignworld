@@ -1,11 +1,274 @@
-import Image from 'next/image';import Link from 'next/link';import {NewsletterSignup} from '@/components/NewsletterSignup';import {SpawnMap} from '@/components/Schematics';import {worlds} from '@/data/worlds';
-export default function HomePage(){const featured=worlds[1];return <main id="main">
- <section className="home-hero"><div className="hero-axis">AXONOMETRIC / 01</div><div className="hero-grid"><div className="hero-copy"><div className="hero-markline">ALEX / INDEPENDENT BUILD BENCH / 2026</div><h1 className="display">Build the loop.<br/>Then build <span>the world.</span></h1><p className="lead">Roblox simulators and tycoons, worked through from the first dropper to the last rebirth. Notes, math and the odd unfinished map.</p><div className="button-row"><Link className="button-primary" href="/worlds">Walk the world index <span>→</span></Link><Link className="button-secondary" href="/tools">Open the calculators</Link></div></div><div className="hero-art"><Image src="/images/hero-world.png" alt="Original illustrated floating factory islands with a coral foundry and mint bridges" fill priority sizes="(max-width:700px) 100vw, 58vw"/><span className="hero-side-note">WORLD SYSTEMS / FIELD STUDY A-01</span></div></div><div className="hero-coordinates"><span>SPAWN → BUILD → TEST → REPEAT</span><span>37° / NO LIVE METRICS / YET</span></div></section>
- <div className="strip-label"><span>WORKING ARCHIVE / SMALL WORLDS, CLEAR SYSTEMS</span><span>NO PUBLISHED PLACE LINKS CONNECTED YET</span></div>
- <section className="section-pad"><div className="wrap home-intro"><div className="intro-index"><span className="section-kicker">01 / HOW I BUILD</span><div className="intro-side">A note from the bench<br/>Last edited: this week</div></div><div><p className="lead">I like a game loop you can point at. One action makes something, the next upgrade changes what you can do, and the map gives you a reason to take another lap.</p><p className="muted" style={{maxWidth:700}}>This archive is where I keep the rough economy math, the route sketches and the things that fell over in a playtest. The worlds here are concept dossiers until I connect live Roblox places and measured stats.</p><Link href="/studio" className="text-link">More about the bench <span>→</span></Link></div></div></section>
- <section className="section-pad section-dark"><div className="wrap"><div className="section-head"><div><span className="section-kicker">02 / BUILDS ON THE BENCH</span><h2 className="title-lg">One map at a time.<br/>One question per build.</h2></div><p>These four entries are draft concepts, not published Roblox places. Each dossier keeps the loop, sample economy and next test in one place.</p></div><div className="featured-layout"><Link href={`/worlds/${featured.slug}`} className="feature-art"><Image src={featured.image} alt="Ember Foundry concept artwork showing a compact stepped factory and coral-lit production line" fill sizes="(max-width:700px) 100vw, 55vw"/><span className="feature-caption">CONCEPT ART / FOUNDRY LAYOUT STUDY 01</span></Link><div className="feature-copy"><span className="eyebrow">FEATURED / EDITORIAL DOSSIER / TYCOON</span><h3 className="title-lg">{featured.title}</h3><p className="lead" style={{fontSize:17,color:'#c4cfc6'}}>{featured.oneLiner}</p><p className="muted">A production line that earns the floor space it takes. First question: does the machine output stay in view while the player buys the next bay?</p><div className="feature-meta"><span>01 / DROP → PRESS → UPGRADE</span><span>SAMPLE VALUES</span></div><div className="button-row"><Link href={`/worlds/${featured.slug}`} className="text-link">Open the build dossier <span>→</span></Link></div></div></div><div className="world-index">{worlds.map((w,i)=><Link className="world-row" href={`/worlds/${w.slug}`} key={w.slug}><span className="row-num">0{i+1}</span><div><h3>{w.title}</h3><p>{w.category.toUpperCase()} / {w.status.toUpperCase()}</p></div><span className="row-arrow" aria-hidden="true">↗</span></Link>)}</div></div></section>
- <section className="section-pad"><div className="wrap"><div className="section-head"><div><span className="section-kicker">03 / THE MAP IS PART OF THE LOOP</span><h2 className="title-lg">A first route should explain itself.</h2></div><p>Spawn, first action and cashout all need a readable line of sight. This is a rough map, not a finished level.</p></div><div style={{background:'#e2dece',padding:'20px 18px',border:'1px solid var(--line)'}}><SpawnMap/></div><div style={{display:'flex',justifyContent:'space-between',gap:20,marginTop:13,font:'10px var(--mono)',color:'#65736d'}}><span>MAP SKETCH / ROOFTOP A</span><span>PLAYTEST TODO: CHECK ON PHONE CAMERA</span></div></div></section>
- <section className="section-pad section-dark"><div className="wrap tool-preview"><div><span className="section-kicker">04 / QUICK MATH</span><h2 className="title-lg">Check the payback<br/>before the price ships.</h2><p className="muted">A small set of browser-side tools for the numbers that tend to drift. Change the inputs, share the exact setup, and keep your own assumptions visible.</p><Link href="/tools" className="button-primary">Open all progression tools <span>→</span></Link></div><div><div className="tool-equation"><span>REBIRTH / SIMPLE PAYBACK SKETCH</span><div>1,800 ÷ 12 / sec = <strong>150 sec</strong></div><div>+ boosted lap at 1.5× = <strong>250 sec</strong></div><span style={{marginTop:12}}>ILLUSTRATIVE VALUES ONLY — NOT LIVE GAME DATA</span></div><div style={{marginTop:12}}><Link href="/tools?tool=rebirth&income=12&cost=1800&multiplier=1.5" className="text-link" style={{color:'var(--paper)'}}>Load these example inputs <span>→</span></Link></div></div></div></section>
- <section className="section-pad"><div className="wrap"><div className="section-head"><div><span className="section-kicker">05 / FIELD NOTES</span><h2 className="title-lg">The part after “it works.”</h2></div><Link href="/guides" className="text-link">All field notes <span>→</span></Link></div><div className="note-lines"><Link href="/guides/rebirth-breakpoints"><time>NOTE 01</time><strong>A rebirth should feel like a trade, not a reset button</strong><span>→</span></Link><Link href="/guides/dropper-sightlines"><time>NOTE 02</time><strong>A dropper needs a good view, not just a good rate</strong><span>→</span></Link><Link href="/guides/hatch-odds-without-handwaving"><time>NOTE 03</time><strong>Put the odds where the decision happens</strong><span>→</span></Link></div></div></section>
- <section className="newsletter-band"><div className="wrap newsletter-inner"><div><span className="eyebrow">WEEKLY / BENCH NOTES</span><h2 className="title-lg">A small build note.<br/>Once a week.</h2><p>Economy tuning, layout decisions and tests that didn’t go the way I expected. No daily noise.</p></div><NewsletterSignup/></div></section>
- </main>}
+import Image from 'next/image';
+import Link from 'next/link';
+import { NewsletterSignup } from '@/components/NewsletterSignup';
+import { SpawnMap } from '@/components/Schematics';
+import { worlds } from '@/data/worlds';
+
+export default function HomePage() {
+  const featured = worlds[0];
+  return (
+    <main id="main">
+      <section className="home-hero">
+        <div className="hero-axis">BLOX DESIGN WORLD</div>
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <div className="hero-markline">ROBLOX SIMULATORS & TYCOONS</div>
+            <h1 className="display">
+              Games built to play.
+              <br />
+              Math that <span>checks out.</span>
+            </h1>
+            <p className="lead">
+              Home base for Neon Racer Tycoon, Snow Removal Simulator, and the progression
+              calculators we use to tune upgrades, drops, and rebirths.
+            </p>
+            <div className="button-row">
+              <Link className="button-primary" href="/worlds">
+                Browse games <span>→</span>
+              </Link>
+              <Link className="button-secondary" href="/tools">
+                Open calculators
+              </Link>
+            </div>
+          </div>
+          <div className="hero-art">
+            <Image
+              src="/images/hero-world.png"
+              alt="Illustrated floating islands with a factory and bridges"
+              fill
+              priority
+              sizes="(max-width:700px) 100vw, 58vw"
+            />
+            <span className="hero-side-note">LIVE BUILDS & TUNING TOOLS</span>
+          </div>
+        </div>
+        <div className="hero-coordinates">
+          <span>NEON RACER TYCOON · SNOW REMOVAL SIMULATOR</span>
+          <span>UPDATED AS PATCHES SHIP</span>
+        </div>
+      </section>
+
+      <div className="strip-label">
+        <span>PLAYABLE ROBLOX GAMES + FREE PROGRESSION CALCULATORS</span>
+        <span>INDEPENDENT CREATOR SITE</span>
+      </div>
+
+      <section className="section-pad">
+        <div className="wrap home-intro">
+          <div className="intro-index">
+            <span className="section-kicker">01 / ABOUT</span>
+            <div className="intro-side">
+              Builder: Alex
+              <br />
+              Simulators & Tycoons
+            </div>
+          </div>
+          <div>
+            <p className="lead">
+              Most Roblox games live or die in the first two minutes. If a player can’t tell what
+              to click, what to save for, or whether a rebirth is worth it, they bounce.
+            </p>
+            <p className="muted" style={{ maxWidth: 700 }}>
+              This site tracks our live builds, patch notes, and the quick math we run before
+              changing upgrade costs or drop rates.
+            </p>
+            <Link href="/studio" className="text-link">
+              More about how we build <span>→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad section-dark">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">02 / GAMES & CONCEPTS</span>
+              <h2 className="title-lg">
+                Live games and
+                <br />
+                active prototypes.
+              </h2>
+            </div>
+            <p>
+              Jump straight into the live Roblox links below, or poke through the prototype notes
+              we’re still testing.
+            </p>
+          </div>
+          <div className="featured-layout">
+            <Link href={`/worlds/${featured.slug}`} className="feature-art">
+              <Image
+                src={featured.image}
+                alt={`${featured.title} preview art`}
+                fill
+                sizes="(max-width:700px) 100vw, 55vw"
+              />
+              <span className="feature-caption">{featured.status.toUpperCase()}</span>
+            </Link>
+            <div className="feature-copy">
+              <span className="eyebrow">FEATURED / {featured.category.toUpperCase()}</span>
+              <h3 className="title-lg">{featured.title}</h3>
+              <p className="lead" style={{ fontSize: 17, color: '#c4cfc6' }}>
+                {featured.oneLiner}
+              </p>
+              <p className="muted">{featured.description}</p>
+              <div className="feature-meta">
+                <span>{featured.genre.toUpperCase()}</span>
+                <span>{featured.minutes.toUpperCase()}</span>
+              </div>
+              <div className="button-row">
+                {featured.playUrl ? (
+                  <a
+                    href={featured.playUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="button-primary"
+                  >
+                    Play on Roblox <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
+                <Link href={`/worlds/${featured.slug}`} className="text-link">
+                  Game details <span>→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="world-index">
+            {worlds.map((w, i) => (
+              <Link className="world-row" href={`/worlds/${w.slug}`} key={w.slug}>
+                <span className="row-num">0{i + 1}</span>
+                <div>
+                  <h3>{w.title}</h3>
+                  <p>
+                    {w.category.toUpperCase()} / {w.status.toUpperCase()}
+                  </p>
+                </div>
+                <span className="row-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">03 / MAP FLOW</span>
+              <h2 className="title-lg">First-minute layout matters.</h2>
+            </div>
+            <p>
+              Players should be able to see spawn, the first action, and the cashout spot without
+              reading a tutorial popup.
+            </p>
+          </div>
+          <div style={{ background: '#e2dece', padding: '20px 18px', border: '1px solid var(--line)' }}>
+            <SpawnMap />
+          </div>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              gap: 20,
+              marginTop: 13,
+              font: '10px var(--mono)',
+              color: '#65736d',
+            }}
+          >
+            <span>SPAWN TO FIRST UPGRADE</span>
+            <span>CHECKED ON MOBILE CAMERA</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad section-dark">
+        <div className="wrap tool-preview">
+          <div>
+            <span className="section-kicker">04 / CALCULATORS</span>
+            <h2 className="title-lg">
+              Test the math
+              <br />
+              before you ship.
+            </h2>
+            <p className="muted">
+              Free browser calculators for rebirth payback, hatch odds, and gamepass value. Tweak
+              the numbers and share the exact link with your team.
+            </p>
+            <Link href="/tools" className="button-primary">
+              Open calculators <span>→</span>
+            </Link>
+          </div>
+          <div>
+            <div className="tool-equation">
+              <span>REBIRTH PAYBACK EXAMPLE</span>
+              <div>
+                1,800 ÷ 12 / sec = <strong>150 sec</strong>
+              </div>
+              <div>
+                Catch-up at 1.5× = <strong>250 sec</strong>
+              </div>
+              <span style={{ marginTop: 12 }}>SAMPLE NUMBERS — SWAP IN YOUR OWN</span>
+            </div>
+            <div style={{ marginTop: 12 }}>
+              <Link
+                href="/tools?tool=rebirth&income=12&cost=1800&multiplier=1.5"
+                className="text-link"
+                style={{ color: 'var(--paper)' }}
+              >
+                Load this example <span>→</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">05 / DEVLOGS & GUIDES</span>
+              <h2 className="title-lg">Notes from actual playtests.</h2>
+            </div>
+            <Link href="/guides" className="text-link">
+              All guides <span>→</span>
+            </Link>
+          </div>
+          <div className="note-lines">
+            <Link href="/guides/rebirth-breakpoints">
+              <time>NOTE 01</time>
+              <strong>When is a rebirth actually worth pressing?</strong>
+              <span>→</span>
+            </Link>
+            <Link href="/guides/dropper-sightlines">
+              <time>NOTE 02</time>
+              <strong>Why players ignore droppers they can’t see</strong>
+              <span>→</span>
+            </Link>
+            <Link href="/guides/hatch-odds-without-handwaving">
+              <time>NOTE 03</time>
+              <strong>How to display egg odds and pity clearly</strong>
+              <span>→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="newsletter-band">
+        <div className="wrap newsletter-inner">
+          <div>
+            <span className="eyebrow">NEWSLETTER</span>
+            <h2 className="title-lg">
+              One short email
+              <br />
+              when things update.
+            </h2>
+            <p>New game patches, economy tuning tips, and whatever broke in playtesting.</p>
+          </div>
+          <NewsletterSignup />
+        </div>
+      </section>
+    </main>
+  );
+}
