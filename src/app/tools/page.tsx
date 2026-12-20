@@ -1,14 +1,43 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Suspense } from 'react';
-import { ToolsWorkbench } from '@/components/ToolsWorkbench';
-import { ProgressionCurve } from '@/components/Schematics';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Progression calculators',
-  description: 'Free browser calculators for rebirth payback, hatch odds, and gamepass value.',
-  alternates: { canonical: '/tools' },
-};
+export const metadata: Metadata = pageMetadata(
+  'Free Roblox Calculators (2026) — Rebirth, Hatch Odds, Gamepass & Tax',
+  'Fast, free browser calculators for Roblox players and creators: rebirth payback timer, egg hatch odds, gamepass value, and 30% Robux tax calculator.',
+  '/tools'
+);
+
+const tools = [
+  {
+    href: '/tools/robux-tax-calculator',
+    kicker: 'FEES & TAX',
+    title: 'Robux Tax Calculator',
+    body: 'Check how much Robux you keep after the 30% fee on gamepasses and dev products, or calculate the exact price to list to cover tax.',
+    cta: 'Open tax calculator',
+  },
+  {
+    href: '/tools/rebirth-payback-calculator',
+    kicker: 'SIMULATOR TIMING',
+    title: 'Rebirth Payback Calculator',
+    body: 'Plug in your income per second, rebirth cost, and multiplier to see your exact break-even time before hitting reset.',
+    cta: 'Check rebirth timing',
+  },
+  {
+    href: '/tools/egg-hatch-odds-calculator',
+    kicker: 'RNG & DROPS',
+    title: 'Egg Hatch Odds Calculator',
+    body: 'Find your real percentage chance of pulling a rare pet before spending all your coins or gems on an egg.',
+    cta: 'Calculate hatch odds',
+  },
+  {
+    href: '/tools/gamepass-value-calculator',
+    kicker: 'ROBUX VALUE',
+    title: 'Gamepass Value Calculator',
+    body: 'Compare a gamepass Robux cost against the actual hours of grinding it saves so you only buy passes that are worth it.',
+    cta: 'Compare pass value',
+  },
+];
 
 export default function ToolsPage() {
   return (
@@ -18,47 +47,65 @@ export default function ToolsPage() {
           <div className="breadcrumb">
             <Link href="/">HOME</Link> / CALCULATORS
           </div>
-          <span className="section-kicker">CALCULATORS</span>
+          <span className="section-kicker">FREE PLAYER &amp; CREATOR TOOLS</span>
           <h1 className="title-xl">
-            Test the math
+            Free Roblox
             <br />
-            before you ship.
+            calculators.
           </h1>
           <p className="lead">
-            Three fast browser calculators for rebirth payback, hatch odds, and gamepass value.
-            Links keep your exact inputs so you can share setups with your team.
+            Pick a tool below to check 30% Robux tax, rebirth break-even time, egg hatch odds, or
+            gamepass value right in your browser.
           </p>
         </div>
       </section>
+
       <section className="content-section">
         <div className="wrap">
-          <Suspense fallback={<p className="muted">Loading calculators…</p>}>
-            <ToolsWorkbench />
-          </Suspense>
-          <figure className="progression-sketch">
-            <figcaption className="eyebrow">PACING SKETCH / EXAMPLE CURVE</figcaption>
-            <div className="build-loop">
-              <ProgressionCurve />
-            </div>
-            <p className="muted">
-              A rough curve showing early upgrades, a mid-run choice, and a rebirth breakpoint.
-            </p>
-          </figure>
-          <div className="callout" style={{ marginTop: 34 }}>
-            <strong>First-pass math.</strong> These calculators skip walk time, server lag, and
-            player habits, so treat the output as a starting point and verify in-game.
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gap: 18,
+            }}
+          >
+            {tools.map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                style={{
+                  border: '1px solid var(--line)',
+                  background: 'var(--chalk)',
+                  padding: 24,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 10,
+                }}
+              >
+                <span className="eyebrow">{tool.kicker}</span>
+                <h2 style={{ fontSize: 23, lineHeight: 1.15, margin: 0 }}>{tool.title}</h2>
+                <p style={{ fontSize: 14, color: '#425557', margin: '4px 0 0' }}>{tool.body}</p>
+                <span
+                  className="text-link"
+                  style={{ marginTop: 'auto', paddingTop: 12, alignSelf: 'flex-start' }}
+                >
+                  {tool.cta} <span>→</span>
+                </span>
+              </Link>
+            ))}
           </div>
-          <p className="muted" style={{ marginTop: 18, fontSize: 14 }}>
-            Tip: keep these calculators open beside Roblox Studio on a{' '}
+
+          <div className="callout" style={{ marginTop: 34 }}>
+            <strong>Tip for builders:</strong> Keep these calculators open beside Roblox Studio on a{' '}
             <Link href="/gear#portable-monitor" style={{ textDecoration: 'underline' }}>
               USB-C portable monitor
             </Link>{' '}
-            or check our full{' '}
+            or browse our full{' '}
             <Link href="/gear" style={{ textDecoration: 'underline' }}>
               Studio setup &amp; playtest gear list
             </Link>
             .
-          </p>
+          </div>
         </div>
       </section>
     </main>
