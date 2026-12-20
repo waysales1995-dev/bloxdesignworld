@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { guides, getGuide } from '@/data/guides';
 import { getWorld } from '@/data/worlds';
-import { JsonLd, articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from '@/lib/seo';
+import { JsonLd, articleJsonLd, faqJsonLd, pageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
@@ -69,6 +69,13 @@ export default async function GuideArticle({ params }: { params: Promise<{ slug:
                 </details>
               ))}
             </div>
+            <div className="callout" style={{ marginTop: 28 }}>
+              <strong>Testing on a single laptop screen or phone?</strong> See the{' '}
+              <Link href="/gear#portable-monitor" style={{ textDecoration: 'underline' }}>
+                Studio desk &amp; mobile playtest gear
+              </Link>{' '}
+              we recommend for keeping UI, scripts, and test clients readable.
+            </div>
             <div className="related-links">
               {g.relatedWorlds.map((wSlug) => {
                 const w = getWorld(wSlug);
@@ -109,13 +116,6 @@ export default async function GuideArticle({ params }: { params: Promise<{ slug:
           url: `/guides/${g.slug}`,
           image: g.image,
         })}
-      />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: 'Home', url: '/' },
-          { name: 'Guides', url: '/guides' },
-          { name: g.title, url: `/guides/${g.slug}` },
-        ])}
       />
       <JsonLd data={faqJsonLd(g.faqs)} />
     </main>
