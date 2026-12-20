@@ -8,6 +8,7 @@ const links = [
   { href: '/worlds', label: 'Worlds' },
   { href: '/tools', label: 'Tools' },
   { href: '/guides', label: 'Guides' },
+  { href: '/gear', label: 'Gear' },
   { href: '/studio', label: 'Studio' },
 ];
 
