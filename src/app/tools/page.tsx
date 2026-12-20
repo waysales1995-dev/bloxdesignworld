@@ -1,3 +1,55 @@
-import type {Metadata} from 'next';import {Suspense} from 'react';import {ToolsWorkbench} from '@/components/ToolsWorkbench';import {ProgressionCurve} from '@/components/Schematics';
-export const metadata:Metadata={title:'Progression tools',description:'Browser-side calculators for rebirth payback, hatch odds and pass value.',alternates:{canonical:'/tools'}};
-export default function ToolsPage(){return <main id="main"><section className="page-hero"><div className="wrap page-hero-inner"><div className="breadcrumb"><a href="/">HOME</a> / PROGRESSION TOOLS</div><span className="section-kicker">SHELF C / LOCAL MATH</span><h1 className="title-xl">Run the numbers<br/>before the playtest.</h1><p className="lead">Three small calculators for simulator and tycoon tuning. They run in your browser, keep assumptions in the URL, and don’t pretend to know your live economy.</p></div></section><section className="content-section"><div className="wrap"><Suspense fallback={<p className="muted">Loading the workbench…</p>}><ToolsWorkbench/></Suspense><figure className="progression-sketch"><figcaption className="eyebrow">A PACING SKETCH / NOT LIVE DATA</figcaption><div className="build-loop"><ProgressionCurve/></div><p className="muted">Use the curve to talk about the shape of a run, not to make a claim about a shipped economy.</p></figure><div className="callout" style={{marginTop:34}}><strong>Use as a first pass.</strong> These are simple models, not a balance verdict. Server variance, travel time, new-feature value and player behavior still need an in-game test.</div></div></section></main>}
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { ToolsWorkbench } from '@/components/ToolsWorkbench';
+import { ProgressionCurve } from '@/components/Schematics';
+
+export const metadata: Metadata = {
+  title: 'Progression calculators',
+  description: 'Free browser calculators for rebirth payback, hatch odds, and gamepass value.',
+  alternates: { canonical: '/tools' },
+};
+
+export default function ToolsPage() {
+  return (
+    <main id="main">
+      <section className="page-hero">
+        <div className="wrap page-hero-inner">
+          <div className="breadcrumb">
+            <Link href="/">HOME</Link> / CALCULATORS
+          </div>
+          <span className="section-kicker">CALCULATORS</span>
+          <h1 className="title-xl">
+            Test the math
+            <br />
+            before you ship.
+          </h1>
+          <p className="lead">
+            Three fast browser calculators for rebirth payback, hatch odds, and gamepass value.
+            Links keep your exact inputs so you can share setups with your team.
+          </p>
+        </div>
+      </section>
+      <section className="content-section">
+        <div className="wrap">
+          <Suspense fallback={<p className="muted">Loading calculators…</p>}>
+            <ToolsWorkbench />
+          </Suspense>
+          <figure className="progression-sketch">
+            <figcaption className="eyebrow">PACING SKETCH / EXAMPLE CURVE</figcaption>
+            <div className="build-loop">
+              <ProgressionCurve />
+            </div>
+            <p className="muted">
+              A rough curve showing early upgrades, a mid-run choice, and a rebirth breakpoint.
+            </p>
+          </figure>
+          <div className="callout" style={{ marginTop: 34 }}>
+            <strong>First-pass math.</strong> These calculators skip walk time, server lag, and
+            player habits, so treat the output as a starting point and verify in-game.
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
