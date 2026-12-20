@@ -21,6 +21,7 @@ export function SiteFooter() {
           <Link href="/worlds">Games & prototypes</Link>
           <Link href="/tools">Calculators</Link>
           <Link href="/guides">Guides</Link>
+          <Link href="/gear">Studio & playtest gear</Link>
           <Link href="/disclosure">Affiliate disclosure</Link>
         </div>
         <div className="footer-links">
