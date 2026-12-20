@@ -1,8 +1,31 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
-import { SpawnMap } from '@/components/Schematics';
 import { worlds } from '@/data/worlds';
+
+const quickHelpers = [
+  {
+    href: '/tools?tool=rebirth',
+    kicker: 'REBIRTHS',
+    title: 'Is it worth hitting rebirth?',
+    body: 'Plug in your income, rebirth cost, and multiplier to see how fast you earn it all back.',
+    cta: 'Check payback',
+  },
+  {
+    href: '/tools?tool=hatch',
+    kicker: 'EGG ODDS',
+    title: 'How many hatches to get it?',
+    body: 'See your real chance of pulling a rare pet before spending all your coins or gems.',
+    cta: 'Calculate odds',
+  },
+  {
+    href: '/tools?tool=gamepass',
+    kicker: 'UPGRADES',
+    title: 'Is a gamepass worth buying?',
+    body: 'Compare the boost speed against how much time you actually play in a session.',
+    cta: 'Compare value',
+  },
+];
 
 export default function HomePage() {
   const featured = worlds[0];
@@ -154,28 +177,57 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <div>
-              <span className="section-kicker">03 / FOR PLAYERS &amp; BUILDERS</span>
+              <span className="section-kicker">03 / QUICK TOOLS</span>
               <h2 className="title-lg">Quick gameplay helpers.</h2>
             </div>
             <p>
-              Not sure when to hit rebirth or what your odds really are on an egg? Plug in your
-              numbers and get the answer fast.
+              Not sure when to hit rebirth or what your real odds are on an egg? Pick a tool below
+              and get the answer in seconds.
             </p>
           </div>
-          <div style={{ background: '#e2dece', padding: '20px 18px', border: '1px solid var(--line)' }}>
-            <SpawnMap />
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+              gap: 16,
+            }}
+          >
+            {quickHelpers.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                style={{
+                  background: 'var(--chalk)',
+                  border: '1px solid var(--line)',
+                  padding: '22px 20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 10,
+                }}
+              >
+                <span className="eyebrow">{item.kicker}</span>
+                <h3 style={{ margin: 0, fontSize: 21, lineHeight: 1.15 }}>{item.title}</h3>
+                <p style={{ margin: 0, fontSize: 14, color: '#526260' }}>{item.body}</p>
+                <span
+                  className="text-link"
+                  style={{ marginTop: 'auto', paddingTop: 10, alignSelf: 'flex-start' }}
+                >
+                  {item.cta} <span>→</span>
+                </span>
+              </Link>
+            ))}
           </div>
           <div
             style={{
               display: 'flex',
               justifyContent: 'space-between',
               gap: 20,
-              marginTop: 13,
+              marginTop: 14,
               font: '10px var(--mono)',
               color: '#65736d',
             }}
           >
-            <span>SPAWN TO FIRST UPGRADE</span>
+            <span>NO SIGN-UP REQUIRED</span>
             <span>WORKS ON PHONE &amp; DESKTOP</span>
           </div>
         </div>
