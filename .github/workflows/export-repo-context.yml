@@ -1,0 +1,67 @@
+name: Export Repo Context
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate full repo text snapshot
+        run: |
+          OUTPUT="bloxdesignworld-repo-context.txt"
+          {
+            echo "========================================"
+            echo "REPOSITORY: ${{ github.repository }}"
+            echo "BRANCH:     ${{ github.ref_name }}"
+            echo "COMMIT:     ${{ github.sha }}"
+            echo "GENERATED:  $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+            echo "========================================"
+            echo ""
+            echo "### FILE TREE ###"
+            git ls-files | sort
+            echo ""
+            echo "### FILE CONTENTS ###"
+          } > "$OUTPUT"
+
+          git ls-files | sort | while IFS= read -r file; do
+            case "$file" in
+              package-lock.json|pnpm-lock.yaml|yarn.lock|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|*.woff|*.woff2|*.ttf|*.eot|*.zip|*.pdf|*.mp4|*.mp3)
+                echo "" >> "$OUTPUT"
+                echo "===== FILE: $file (SKIPPED: binary/lockfile) =====" >> "$OUTPUT"
+                continue
+                ;;
+              .env|.env.*)
+                echo "" >> "$OUTPUT"
+                echo "===== FILE: $file (SKIPPED: env/secret) =====" >> "$OUTPUT"
+                continue
+                ;;
+            esac
+
+            if [ -f "$file" ]; then
+              # Skip any other binary files detected by grep
+              if grep -Iq . "$file" 2>/dev/null || [ ! -s "$file" ]; then
+                {
+                  echo ""
+                  echo "===== FILE: $file ====="
+                  cat "$file"
+                  echo ""
+                } >> "$OUTPUT"
+              else
+                echo "" >> "$OUTPUT"
+                echo "===== FILE: $file (SKIPPED: binary) =====" >> "$OUTPUT"
+              fi
+            fi
+          done
+
+      - name: Upload downloadable text file
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloxdesignworld-repo-context
+          path: bloxdesignworld-repo-context.txt
+          retention-days: 14
