@@ -113,7 +113,8 @@ export default async function GuideArticle({ params }: { params: Promise<{ slug:
         data={articleJsonLd({
           title: g.title,
           description: g.deck,
-          url: `/guides/${g.slug}`,
+          path: `/guides/${g.slug}`,
+          date: g.date,
           image: g.image,
         })}
       />
