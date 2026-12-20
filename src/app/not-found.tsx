@@ -1,2 +1,26 @@
 import Link from 'next/link';
-export default function NotFound(){return <main id="main"><section className="page-hero"><div className="wrap page-hero-inner"><span className="section-kicker">NO BUILD AT THIS COORDINATE</span><h1 className="title-xl">That page isn't<br/>on this map.</h1><p className="lead">The route may have moved, or this build has not made it into the archive yet.</p><div className="button-row"><Link href="/worlds" className="button-primary">Open the world index →</Link><Link href="/" className="button-secondary">Back to the bench</Link></div></div></section></main>}
+
+export default function NotFound() {
+  return (
+    <main id="main">
+      <section className="page-hero" style={{ minHeight: '60vh', display: 'grid', alignItems: 'center' }}>
+        <div className="wrap page-hero-inner">
+          <span className="section-kicker">404</span>
+          <h1 className="title-xl">Nothing here.</h1>
+          <p className="lead">
+            That page moved, got deleted, or the link has a typo. Head back to the games or the
+            calculators below.
+          </p>
+          <div className="button-row">
+            <Link href="/" className="button-primary">
+              Back home <span>→</span>
+            </Link>
+            <Link href="/worlds" className="button-secondary">
+              Browse games
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
