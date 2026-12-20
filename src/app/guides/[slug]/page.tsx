@@ -1,4 +1,123 @@
-import type {Metadata} from 'next';import Link from 'next/link';import Image from 'next/image';import {notFound} from 'next/navigation';import {guides,getGuide} from '@/data/guides';import {getWorld} from '@/data/worlds';import {JsonLd,articleJsonLd,faqJsonLd,itemListJsonLd,pageMetadata} from '@/lib/seo';
-export function generateStaticParams(){return guides.map(g=>({slug:g.slug}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const g=getGuide(slug);return g?pageMetadata(g.title,g.deck,`/guides/${g.slug}`):{};}
-export default async function GuideDetail({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const g=getGuide(slug);if(!g)notFound();const worldLinks=g.relatedWorlds.map(slug=>getWorld(slug)).filter(Boolean);return <main id="main"><section className="page-hero"><div className="wrap page-hero-inner"><div className="breadcrumb"><Link href="/guides">FIELD NOTES</Link> / {g.number}</div><span className="section-kicker">{g.category.toUpperCase()} / {g.readTime.toUpperCase()}</span><h1 className="title-xl" style={{maxWidth:900}}>{g.title}</h1><p className="lead">{g.deck}</p><div className="article-meta"><span>BY ALEX</span><span>·</span><span>{g.date.toUpperCase()}</span><span>·</span><span>DRAFT NOTE</span></div></div></section><section className="content-section"><div className="wrap article-layout"><article className="article-body"><div style={{position:'relative',aspectRatio:'16/7',marginBottom:30,background:'#253b3b'}}><Image src={g.image} alt={`Original concept art for the ${g.category.toLowerCase()} field note`} fill sizes="(max-width:700px) 100vw, 760px" style={{objectFit:'cover'}}/></div>{g.sections.map((section,i)=><section id={`section-${i}`} key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map(p=><p key={p}>{p}</p>)}{i===0&&g.slug==='rebirth-breakpoints'?<p><Link href="/tools?tool=rebirth" className="text-link">Open the rebirth payback calculator <span>→</span></Link></p>:null}</section>)}<section className="faq-list" aria-labelledby="faq-heading"><span className="section-kicker">QUESTIONS THAT COME UP</span><h2 id="faq-heading" className="title-lg">Short answers.</h2>{g.faqs.map(faq=><details className="faq-item" key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section><div className="related-links">{worldLinks.map(w=>w&&<Link key={w.slug} className="button-secondary" href={`/worlds/${w.slug}`}>Open {w.title} dossier →</Link>)}<Link className="text-link" href="/tools">Open the progression tools <span>→</span></Link></div></article><aside className="article-aside"><h2>IN THIS NOTE</h2>{g.sections.map((s,i)=><a href={`#section-${i}`} key={s.heading}>{String(i+1).padStart(2,'0')} / {s.heading}</a>)}<h2 style={{marginTop:26}}>RELATED</h2><Link href="/worlds">World dossiers</Link><Link href="/tools">Progression tools</Link></aside></div></section><JsonLd data={[articleJsonLd({title:g.title,description:g.deck,path:`/guides/${g.slug}`,date:g.date,image:g.image}),faqJsonLd(g.faqs),itemListJsonLd(g.relatedWorlds.map(slug=>{const w=getWorld(slug);return {name:w?.title||slug,url:`/worlds/${slug}`}}))]}/></main>}
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { guides, getGuide } from '@/data/guides';
+import { getWorld } from '@/data/worlds';
+import { JsonLd, articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from '@/lib/seo';
+
+export function generateStaticParams() {
+  return guides.map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const g = getGuide(slug);
+  if (!g) return {};
+  return pageMetadata(g.title, g.deck, `/guides/${g.slug}`);
+}
+
+export default async function GuideArticle({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const g = getGuide(slug);
+  if (!g) notFound();
+  const next = guides[(guides.indexOf(g) + 1) % guides.length];
+
+  return (
+    <main id="main">
+      <section className="page-hero">
+        <div className="wrap page-hero-inner">
+          <div className="breadcrumb">
+            <Link href="/">HOME</Link> / <Link href="/guides">GUIDES</Link> / {g.number}
+          </div>
+          <span className="section-kicker">{g.category.toUpperCase()}</span>
+          <h1 className="title-xl" style={{ maxWidth: 820 }}>
+            {g.title}
+          </h1>
+          <p className="lead">{g.deck}</p>
+          <div className="article-meta">
+            <span>{g.readTime}</span>
+            <span>·</span>
+            <span>{g.date}</span>
+          </div>
+        </div>
+      </section>
+      <section className="content-section">
+        <div className="wrap article-layout">
+          <article className="article-body">
+            <div style={{ position: 'relative', aspectRatio: '16/9', marginBottom: 32, background: '#132326' }}>
+              <Image src={g.image} alt={`${g.title} diagram`} fill sizes="(max-width:700px) 100vw, 760px" style={{ objectFit: 'cover' }} />
+            </div>
+            {g.sections.map((s) => (
+              <section key={s.heading} id={s.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+                <h2>{s.heading}</h2>
+                {s.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </section>
+            ))}
+            <div className="faq-list">
+              <h2 style={{ marginTop: 32, marginBottom: 14 }}>Quick answers</h2>
+              {g.faqs.map((faq) => (
+                <details className="faq-item" key={faq.question}>
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+            <div className="related-links">
+              {g.relatedWorlds.map((wSlug) => {
+                const w = getWorld(wSlug);
+                if (!w) return null;
+                return (
+                  <Link className="tag" href={`/worlds/${w.slug}`} key={w.slug}>
+                    Game: {w.title} ↗
+                  </Link>
+                );
+              })}
+              {g.relatedTools.map((t) => (
+                <Link className="tag tag-acid" href={`/tools?tool=${t}`} key={t}>
+                  Open {t} calculator →
+                </Link>
+              ))}
+            </div>
+            <div style={{ marginTop: 40, paddingTop: 22, borderTop: '1px solid var(--line)' }}>
+              <span className="eyebrow">NEXT GUIDE</span>
+              <h3 style={{ margin: '8px 0' }}>
+                <Link href={`/guides/${next.slug}`}>{next.title} →</Link>
+              </h3>
+            </div>
+          </article>
+          <aside className="article-aside">
+            <h2>On this page</h2>
+            {g.sections.map((s) => (
+              <a href={`#${s.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} key={s.heading}>
+                {s.heading}
+              </a>
+            ))}
+          </aside>
+        </div>
+      </section>
+      <JsonLd
+        data={articleJsonLd({
+          title: g.title,
+          description: g.deck,
+          url: `/guides/${g.slug}`,
+          image: g.image,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Home', url: '/' },
+          { name: 'Guides', url: '/guides' },
+          { name: g.title, url: `/guides/${g.slug}` },
+        ])}
+      />
+      <JsonLd data={faqJsonLd(g.faqs)} />
+    </main>
+  );
+}
