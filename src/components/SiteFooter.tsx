@@ -21,11 +21,13 @@ export function SiteFooter() {
           <Link href="/worlds">Games & prototypes</Link>
           <Link href="/tools">Calculators</Link>
           <Link href="/guides">Guides</Link>
+          <Link href="/disclosure">Affiliate disclosure</Link>
         </div>
         <div className="footer-links">
           <span className="eyebrow">CONTACT</span>
           <Link href="/studio#contact">Studio contact</Link>
           <a href="mailto:hello@bloxdesignworld.com">hello@bloxdesignworld.com</a>
+          <a href="mailto:partners@bloxdesignworld.com">partners@bloxdesignworld.com</a>
           <span className="footer-status">
             <i /> Live builds & tools
           </span>
@@ -33,7 +35,9 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Alex / Blox Design World</span>
-        <span>Independent creator site. Not affiliated with Roblox Corporation.</span>
+        <span>
+          As an Amazon Associate I earn from qualifying purchases. Not affiliated with Roblox Corporation.
+        </span>
       </div>
     </footer>
   );
