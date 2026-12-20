@@ -48,6 +48,17 @@ export default function ToolsPage() {
             <strong>First-pass math.</strong> These calculators skip walk time, server lag, and
             player habits, so treat the output as a starting point and verify in-game.
           </div>
+          <p className="muted" style={{ marginTop: 18, fontSize: 14 }}>
+            Tip: keep these calculators open beside Roblox Studio on a{' '}
+            <Link href="/gear#portable-monitor" style={{ textDecoration: 'underline' }}>
+              USB-C portable monitor
+            </Link>{' '}
+            or check our full{' '}
+            <Link href="/gear" style={{ textDecoration: 'underline' }}>
+              Studio setup &amp; playtest gear list
+            </Link>
+            .
+          </p>
         </div>
       </section>
     </main>
