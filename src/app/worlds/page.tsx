@@ -37,6 +37,13 @@ export default function WorldsPage() {
       <section className="content-section">
         <div className="wrap">
           <WorldCatalog worlds={worlds} />
+          <div className="callout" style={{ marginTop: 34 }}>
+            Playing on a tablet or phone? Check our quick guide to{' '}
+            <Link href="/gear#tablet-kb-mouse" style={{ textDecoration: 'underline' }}>
+              Bluetooth keyboard &amp; mouse setups and phone stands
+            </Link>{' '}
+            for smoother controls.
+          </div>
         </div>
       </section>
       <JsonLd data={itemListJsonLd(worlds.map((w) => ({ name: w.title, url: `/worlds/${w.slug}` })))} />
