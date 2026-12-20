@@ -12,19 +12,19 @@ export default function HomePage() {
         <div className="hero-axis">BLOX DESIGN WORLD</div>
         <div className="hero-grid">
           <div className="hero-copy">
-            <div className="hero-markline">ROBLOX SIMULATORS & TYCOONS</div>
+            <div className="hero-markline">ROBLOX GAMES &amp; PLAYER TOOLS</div>
             <h1 className="display">
-              Games built to play.
+              Play bigger.
               <br />
-              Math that <span>checks out.</span>
+              Grind <span>smarter.</span>
             </h1>
             <p className="lead">
-              Home base for Neon Racer Tycoon, Snow Removal Simulator, and the progression
-              calculators we use to tune upgrades, drops, and rebirths.
+              Home base for Snow Removal Simulator, Neon Racer Tycoon, and free gameplay
+              calculators to check rebirth timing, egg odds, and upgrades while you play.
             </p>
             <div className="button-row">
               <Link className="button-primary" href="/worlds">
-                Browse games <span>→</span>
+                Play games <span>→</span>
               </Link>
               <Link className="button-secondary" href="/tools">
                 Open calculators
@@ -33,24 +33,24 @@ export default function HomePage() {
           </div>
           <div className="hero-art">
             <Image
-              src="/images/hero-world.png"
-              alt="Illustrated floating islands with a factory and bridges"
+              src={featured.image}
+              alt={`${featured.title} thumbnail`}
               fill
               priority
               sizes="(max-width:700px) 100vw, 58vw"
             />
-            <span className="hero-side-note">LIVE BUILDS & TUNING TOOLS</span>
+            <span className="hero-side-note">LIVE ON ROBLOX</span>
           </div>
         </div>
         <div className="hero-coordinates">
-          <span>NEON RACER TYCOON · SNOW REMOVAL SIMULATOR</span>
-          <span>UPDATED AS PATCHES SHIP</span>
+          <span>SNOW REMOVAL SIMULATOR · NEON RACER TYCOON</span>
+          <span>MORE GAMES IN DEVELOPMENT</span>
         </div>
       </section>
 
       <div className="strip-label">
-        <span>PLAYABLE ROBLOX GAMES + FREE PROGRESSION CALCULATORS</span>
-        <span>INDEPENDENT CREATOR SITE</span>
+        <span>PLAYABLE ROBLOX GAMES + FREE GAMEPLAY CALCULATORS</span>
+        <span>BUILT FOR PLAYERS</span>
       </div>
 
       <section className="section-pad">
@@ -58,22 +58,22 @@ export default function HomePage() {
           <div className="intro-index">
             <span className="section-kicker">01 / ABOUT</span>
             <div className="intro-side">
-              Builder: Alex
+              Simulators &amp; Tycoons
               <br />
-              Simulators & Tycoons
+              Free Player Utilities
             </div>
           </div>
           <div>
             <p className="lead">
-              Most Roblox games live or die in the first two minutes. If a player can’t tell what
-              to click, what to save for, or whether a rebirth is worth it, they bounce.
+              Whether you’re clearing snow, upgrading your garage, or figuring out if a rebirth is
+              actually worth pressing, everything here is built to make your run more fun.
             </p>
             <p className="muted" style={{ maxWidth: 700 }}>
-              This site tracks our live builds, patch notes, and the quick math we run before
-              changing upgrade costs or drop rates.
+              Jump straight into our live Roblox games below, or use the free calculators and guides
+              to plan your next upgrade before you spend your coins.
             </p>
-            <Link href="/studio" className="text-link">
-              More about how we build <span>→</span>
+            <Link href="/worlds" className="text-link">
+              See all live games <span>→</span>
             </Link>
           </div>
         </div>
@@ -83,16 +83,16 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <div>
-              <span className="section-kicker">02 / GAMES & CONCEPTS</span>
+              <span className="section-kicker">02 / LIVE GAMES</span>
               <h2 className="title-lg">
-                Live games and
+                Ready to play
                 <br />
-                active prototypes.
+                on Roblox.
               </h2>
             </div>
             <p>
-              Jump straight into the live Roblox links below, or poke through the prototype notes
-              we’re still testing.
+              Jump right into Snow Removal Simulator or Neon Racer Tycoon—many more games are
+              currently being developed.
             </p>
           </div>
           <div className="featured-layout">
@@ -117,16 +117,14 @@ export default function HomePage() {
                 <span>{featured.minutes.toUpperCase()}</span>
               </div>
               <div className="button-row">
-                {featured.playUrl ? (
-                  <a
-                    href={featured.playUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button-primary"
-                  >
-                    Play on Roblox <span aria-hidden="true">↗</span>
-                  </a>
-                ) : null}
+                <a
+                  href={featured.playUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button-primary"
+                >
+                  Play on Roblox <span aria-hidden="true">↗</span>
+                </a>
                 <Link href={`/worlds/${featured.slug}`} className="text-link">
                   Game details <span>→</span>
                 </Link>
@@ -156,12 +154,12 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <div>
-              <span className="section-kicker">03 / MAP FLOW</span>
-              <h2 className="title-lg">First-minute layout matters.</h2>
+              <span className="section-kicker">03 / FOR PLAYERS &amp; BUILDERS</span>
+              <h2 className="title-lg">Quick gameplay helpers.</h2>
             </div>
             <p>
-              Players should be able to see spawn, the first action, and the cashout spot without
-              reading a tutorial popup.
+              Not sure when to hit rebirth or what your odds really are on an egg? Plug in your
+              numbers and get the answer fast.
             </p>
           </div>
           <div style={{ background: '#e2dece', padding: '20px 18px', border: '1px solid var(--line)' }}>
@@ -178,7 +176,7 @@ export default function HomePage() {
             }}
           >
             <span>SPAWN TO FIRST UPGRADE</span>
-            <span>CHECKED ON MOBILE CAMERA</span>
+            <span>WORKS ON PHONE &amp; DESKTOP</span>
           </div>
         </div>
       </section>
@@ -188,13 +186,13 @@ export default function HomePage() {
           <div>
             <span className="section-kicker">04 / CALCULATORS</span>
             <h2 className="title-lg">
-              Test the math
+              Plan your next
               <br />
-              before you ship.
+              upgrade fast.
             </h2>
             <p className="muted">
-              Free browser calculators for rebirth payback, hatch odds, and gamepass value. Tweak
-              the numbers and share the exact link with your team.
+              Free calculators for rebirth payback, egg hatch odds, and gamepass value. Tweak the
+              numbers right in your browser while you play.
             </p>
             <Link href="/tools" className="button-primary">
               Open calculators <span>→</span>
@@ -209,7 +207,7 @@ export default function HomePage() {
               <div>
                 Catch-up at 1.5× = <strong>250 sec</strong>
               </div>
-              <span style={{ marginTop: 12 }}>SAMPLE NUMBERS — SWAP IN YOUR OWN</span>
+              <span style={{ marginTop: 12 }}>SAMPLE NUMBERS — PLUG IN YOUR OWN</span>
             </div>
             <div style={{ marginTop: 12 }}>
               <Link
@@ -228,8 +226,8 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <div>
-              <span className="section-kicker">05 / DEVLOGS & GUIDES</span>
-              <h2 className="title-lg">Notes from actual playtests.</h2>
+              <span className="section-kicker">05 / GUIDES</span>
+              <h2 className="title-lg">Tips for faster progress.</h2>
             </div>
             <Link href="/guides" className="text-link">
               All guides <span>→</span>
@@ -237,18 +235,18 @@ export default function HomePage() {
           </div>
           <div className="note-lines">
             <Link href="/guides/rebirth-breakpoints">
-              <time>NOTE 01</time>
+              <time>GUIDE 01</time>
               <strong>When is a rebirth actually worth pressing?</strong>
               <span>→</span>
             </Link>
             <Link href="/guides/dropper-sightlines">
-              <time>NOTE 02</time>
+              <time>GUIDE 02</time>
               <strong>Why players ignore droppers they can’t see</strong>
               <span>→</span>
             </Link>
             <Link href="/guides/hatch-odds-without-handwaving">
-              <time>NOTE 03</time>
-              <strong>How to display egg odds and pity clearly</strong>
+              <time>GUIDE 03</time>
+              <strong>How egg odds and pity counters really work</strong>
               <span>→</span>
             </Link>
           </div>
@@ -260,11 +258,11 @@ export default function HomePage() {
           <div>
             <span className="eyebrow">NEWSLETTER</span>
             <h2 className="title-lg">
-              One short email
+              Get notified when
               <br />
-              when things update.
+              new games drop.
             </h2>
-            <p>New game patches, economy tuning tips, and whatever broke in playtesting.</p>
+            <p>Major game updates, new zones, and fresh calculators—no spam.</p>
           </div>
           <NewsletterSignup />
         </div>
